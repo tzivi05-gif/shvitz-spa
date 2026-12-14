@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import StaffLoginLink from "@/components/StaffLoginLink";
 import { amenities } from "@/data/amenities";
 import { whatsappUrl } from "@/data/contact";
 import { siteConfig } from "@/data/seo";
@@ -40,7 +41,7 @@ export default async function AmenityPage({ params }: Props) {
         <section className="mt-8 max-w-3xl"><h2 className="text-xl text-slate-700">A balanced view</h2><p className="mt-3 text-sm leading-7 text-slate-600">{item.evidence}</p><p className="mt-3 text-xs leading-6 text-slate-500">General information, not personal medical advice. Follow posted rules and ask a healthcare professional about suitability for you.</p><details className="mt-5 text-sm text-slate-600"><summary className="cursor-pointer underline underline-offset-4">Health information sources</summary><ul className="mt-3 space-y-3">{item.sources.map(s => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{s.label} ↗</a></li>)}</ul></details></section>
         <section className="mt-12 flex flex-col items-start justify-between gap-5 rounded-3xl bg-white/60 p-6 md:flex-row md:items-center"><div><h2 className="text-2xl text-slate-700">Make time for yourself.</h2><p className="mt-2 text-sm text-slate-600">Public hours are for men ages 18+. Ask about today’s hours and private availability.</p></div><a className="button-primary text-sm" href={whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp The Shvitz</a></section>
         <nav aria-label="Explore amenities" className="mt-10 flex flex-wrap gap-3">{amenities.filter(a => a.slug !== slug).map(a => <Link key={a.slug} href={`/amenities/${a.slug}`} className="rounded-full border border-accent-soft px-4 py-3 text-sm text-accent hover:bg-white">{a.title} →</Link>)}</nav>
-      </main><footer className="border-t border-accent-soft px-6 py-6 text-center text-xs text-slate-500">The Shvitz · Monsey, NY · Public hours: men ages 18+ only</footer>
+      </main><footer className="border-t border-accent-soft px-6 py-6 text-center text-xs text-slate-500">The Shvitz · Monsey, NY · Public hours: men ages 18+ only <StaffLoginLink className="ml-3" /></footer>
     </div>
   );
 }

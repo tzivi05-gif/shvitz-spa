@@ -16,6 +16,7 @@ import Gallery from "@/components/Gallery";
 import Hero from "@/components/Hero";
 import VisitorFaqs from "@/components/VisitorFaqs";
 import Pricing from "@/components/Pricing";
+import StaffLoginLink from "@/components/StaffLoginLink";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 import { useContactForm } from "@/hooks/useContactForm";
@@ -462,7 +463,10 @@ export default function Home() {
               </a>
             ))}
           </div>
-          <p className="text-[0.68rem] text-slate-500">© 2026 The Shvitz. All rights reserved.</p>
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <p className="text-[0.68rem] text-slate-500">© 2026 The Shvitz. All rights reserved.</p>
+            <StaffLoginLink />
+          </div>
         </div>
       </footer>
 
